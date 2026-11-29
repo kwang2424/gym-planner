@@ -60,6 +60,10 @@ const list: ExerciseDef[] = [
   { id: 'cossack_squat', name: 'Cossack squat', loadType: 'dumbbell', increment: 5, cue: 'Reps per side.', swaps: ['lateral_lunge'] },
   { id: 'adductor_machine', name: 'Hip adduction machine', loadType: 'machine', increment: 5, cue: 'Groin-strain insurance for skating.', swaps: ['cable_adduction'] },
   { id: 'cable_adduction', name: 'Cable hip adduction', loadType: 'machine', increment: 2.5, swaps: ['adductor_machine'] },
+  // Light dose only: skating already trains abduction, and groin strains track weak
+  // adductors relative to abductors (Tyler et al. 2001), so adductor work stays ~2:1.
+  { id: 'abductor_machine', name: 'Hip abduction machine', loadType: 'machine', increment: 5, cue: 'Controlled, 1s squeeze out. Kept light — adductor work matters more for your groin.', swaps: ['cable_abduction'] },
+  { id: 'cable_abduction', name: 'Cable hip abduction', loadType: 'machine', increment: 2.5, swaps: ['abductor_machine'] },
   { id: 'copenhagen', name: 'Copenhagen plank', loadType: 'bodyweight', increment: 0, cue: 'Short lever (knee on bench) to start. Add 5s when easy.', swaps: ['side_plank'] },
   { id: 'side_plank', name: 'Side plank', loadType: 'bodyweight', increment: 0, swaps: ['copenhagen'] },
 
@@ -103,6 +107,7 @@ export const DAYS: DayDef[] = [
       { key: 'd1-single', exerciseId: 'rfess', scheme: { type: 'double', sets: 2, repMin: 6, repMax: 10, rir: 2 } },
       { key: 'd1-groin', exerciseId: 'copenhagen', scheme: { type: 'fixed', sets: 2, reps: 20, unit: 'sec', perSide: true } },
       // Abs live on the lower days so every session is ~6 exercises; always last, never before squats.
+      { key: 'd1-abd', exerciseId: 'abductor_machine', scheme: { type: 'double', sets: 2, repMin: 12, repMax: 20, rir: 2 } },
       { key: 'd1-core', exerciseId: 'dead_bug', scheme: { type: 'fixed', sets: 2, reps: 8, unit: 'reps', perSide: true } },
     ],
   },
