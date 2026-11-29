@@ -48,8 +48,19 @@ describe('program definition', () => {
     }
   });
 
-  it('every day has about 6 exercises (Lower B in hockey season)', () => {
+  it('every day has 6–7 exercises (Lower B in hockey season)', () => {
     const inSeason = (i: number) => DAYS[i].slots.filter((s) => s.inSeason !== 'skip').length;
-    expect([0, 1, 2, 3].map(inSeason)).toEqual([6, 6, 6, 6]);
+    expect([0, 1, 2, 3].map(inSeason)).toEqual([7, 6, 6, 6]);
+  });
+
+  it('adductor work outweighs abductor work (groin-strain protection)', () => {
+    const sets = (ids: string[]) =>
+      DAYS.flatMap((d) => d.slots)
+        .filter((s) => ids.includes(s.exerciseId))
+        .reduce((n, s) => n + ('sets' in s.scheme ? s.scheme.sets : 0), 0);
+    const add = sets(['adductor_machine', 'copenhagen']);
+    const abd = sets(['abductor_machine']);
+    expect(abd).toBeGreaterThan(0);
+    expect(add).toBeGreaterThanOrEqual(abd * 2);
   });
 });
